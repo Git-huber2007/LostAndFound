@@ -3,7 +3,8 @@ import { ITEM_CATEGORIES } from '../config.js';
 
 export const loginSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters').max(80),
-  email: z.string().email('Please provide a valid email address').max(120),
+  // zod 4 moved string formats to the top level; z.string().email() is deprecated.
+  email: z.email('Please provide a valid email address').max(120),
   role: z.enum(['owner', 'finder', 'admin']),
 });
 
@@ -69,7 +70,7 @@ export const updateItemSchema = z
 
 /**
  * Express middleware factory for Zod schema validation.
- * @param {import('zod').ZodTypeAny} schema
+ * @param {import('zod').ZodType} schema
  */
 export function validateBody(schema) {
   return (req, res, next) => {
