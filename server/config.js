@@ -25,6 +25,7 @@ export const config = {
   geminiApiKey: (process.env.GEMINI_API_KEY || '').trim(),
   geminiModel: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
   geminiTimeoutMs: Number(process.env.GEMINI_TIMEOUT_MS) || 15000,
+  databaseUrl: (process.env.DATABASE_URL || '').trim(),
   firebase: {
     projectId: (process.env.FIREBASE_PROJECT_ID || '').trim(),
     clientEmail: (process.env.FIREBASE_CLIENT_EMAIL || '').trim(),
@@ -48,6 +49,14 @@ if (config.nodeEnv === 'production') {
   if (!config.corsOrigin || config.corsOrigin === '*') {
     throw new Error('CORS_ORIGIN must list explicit origins in production (credentialed wildcard CORS is unsafe).');
   }
+}
+
+/**
+ * Returns true if a Neon / PostgreSQL DATABASE_URL is configured.
+ * @returns {boolean}
+ */
+export function isPostgresConfigured() {
+  return Boolean(config.databaseUrl);
 }
 
 /**

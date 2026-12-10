@@ -131,6 +131,19 @@ Every push and pull request runs [.github/workflows/ci.yml](.github/workflows/ci
 - **Firebase (Firestore, Storage, Auth)**: Automatically activated via `services/storage/firestoreStorage.js` when `FIREBASE_*` env vars are configured; otherwise defaults to `memoryStorage` + local `uploads/`.
 - **Backend & Frontend**: Node.js 20+ (ESM), Express, `compression`, `helmet`, `cors`, `express-rate-limit`, `zod`, `multer`, `sharp`, `qrcode`, Vanilla ES Modules with route-level dynamic `import()`, WCAG 2.2 AA CSS design system.
 
+## Vercel (Frontend + API) + Neon (PostgreSQL) Deployment
+
+1. **Create a Neon database** at https://console.neon.tech and copy the pooled `DATABASE_URL` (`postgres://user:pass@ep-...neon.tech/neondb?sslmode=require`).
+2. **Import the GitHub repo in Vercel** (https://vercel.com/new → `Git-huber2007/LostAndFound`). `vercel.json` automatically serves `public/` on Vercel's CDN and routes `/api/*` and `/data/*` to `api/index.js`.
+3. **Set Environment Variables in Vercel Project Settings:**
+   - `NODE_ENV=production`
+   - `DATABASE_URL=<your-neon-postgres-connection-string>`
+   - `SESSION_SECRET=<32-byte-random-hex>`
+   - `CORS_ORIGIN=https://<your-vercel-app>.vercel.app`
+   - `ADMIN_EMAILS=security@niat-svyasa.edu.in`
+   - `GEMINI_API_KEY=<your-gemini-api-key>` *(optional — deterministic fallbacks work if omitted)*
+4. **Deploy**: On first cold start, `services/storage/postgresStorage.js` automatically creates `findit_records` in Neon and seeds the 20 NIAT SVYASA campus cases.
+
 ## Cloud Run Deployment
 
 ```bash

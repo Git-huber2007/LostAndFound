@@ -1,15 +1,27 @@
-import { isFirebaseConfigured } from '../../server/config.js';
+import { isPostgresConfigured, isFirebaseConfigured } from '../../server/config.js';
 import { createMemoryStorage } from './memoryStorage.js';
 import { createFirestoreStorage } from './firestoreStorage.js';
+import { createPostgresStorage } from './postgresStorage.js';
 
 let activeStorage = null;
 
 /**
  * Initializes and returns the singleton storage adapter.
- * Uses Firestore when Firebase config is present; otherwise falls back to in-memory storage.
+ * Priority: Neon/PostgreSQL (DATABASE_URL) → Firebase Firestore → In-Memory fallback.
  * @param {{ forceMemory?: boolean, seed?: boolean }} [options]
  */
 export async function initStorage(options = {}) {
+  if (!options.forceMemory && isPostgresConfigured()) {
+    try {
+      activeStorage = createPostgresStorage();
+      await activeStorage.init({ seed: options.seed !== false });
+      return activeStorage;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn('[storage] Neon/Postgres init failed, falling back:', msg);
+    }
+  }
+
   if (!options.forceMemory && isFirebaseConfigured()) {
     try {
       activeStorage = await createFirestoreStorage();

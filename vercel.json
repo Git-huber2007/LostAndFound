@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 30,
+      "includeFiles": "data/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/data/(.*)",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/((?!css/|js/|api/|data/|favicon\\.ico).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "outputDirectory": "public"
+}
