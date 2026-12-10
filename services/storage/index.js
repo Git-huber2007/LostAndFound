@@ -16,7 +16,8 @@ export async function initStorage(options = {}) {
       await activeStorage.init();
       return activeStorage;
     } catch (err) {
-      console.warn('[storage] Firestore init failed, falling back to memory:', err.message);
+      const msg = err instanceof Error ? err.message : String(err);
+      console.warn('[storage] Firestore init failed, falling back to memory:', msg);
     }
   }
 

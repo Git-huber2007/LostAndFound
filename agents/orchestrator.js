@@ -10,10 +10,10 @@ import { notifyMatchesFound } from './notificationAgent.js';
  * Pipeline: Vision Agent → Description Agent (fingerprint merge) → Matching Agent (vs all open opposite items) → Notification Agent.
  *
  * @param {{
- *   item: object,
+ *   item: import('../services/types.js').ItemRecord,
  *   imageBuffer?: Buffer | null,
  *   mimeType?: string | null,
- *   storage: object
+ *   storage: import('../services/types.js').StorageAdapter
  * }} params
  */
 export async function runReportOrchestrator({
@@ -72,16 +72,17 @@ export async function runReportOrchestrator({
 
     return { item: finalItem, matches };
   } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
     await emitAgentStep({
       itemId: item.id,
       agent: 'Orchestrator',
       icon: '🕵️',
       status: 'failed',
-      summary: `Pipeline failed: ${err.message}`,
+      summary: `Pipeline failed: ${message}`,
       durationMs: Date.now() - start,
       storage,
     });
-    broadcastSSE(item.id, 'pipeline_error', { itemId: item.id, error: err.message });
+    broadcastSSE(item.id, 'pipeline_error', { itemId: item.id, error: message });
     throw err;
   }
 }

@@ -35,7 +35,7 @@ async function loadLocalRasterImage(imageUrl) {
  * applies hard rules and weighted scoring, persists top 3 candidates (score >= MIN_CANDIDATE_SCORE),
  * and updates item lifecycle statuses.
  *
- * @param {{ item: object, storage: object }} params
+ * @param {{ item: import('../services/types.js').ItemRecord, storage: import('../services/types.js').StorageAdapter }} params
  */
 export async function runMatchingAgent({ item, storage }) {
   const start = Date.now();

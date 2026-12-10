@@ -76,7 +76,7 @@ export function getLocalizedFallbackQuestions(categoryLabel, locale = 'en') {
       `దీని లోపల లేదా దానికి జతచేసి ఉన్న అదనపు వస్తువు, రాత లేదా గుర్తు ఏమిటి?`,
     ],
   };
-  return templates[code] || templates.en;
+  return /** @type {[string, string, string]} */ (templates[code] || templates.en);
 }
 
 /**

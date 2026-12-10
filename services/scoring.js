@@ -99,8 +99,8 @@ export function computeLocationScore(locA, locB) {
  * @returns {{ valid: boolean, score: number, hoursDiff: number }}
  */
 export function computeTimeScore(lostDateTime, foundDateTime) {
-  const lostMs = Date.parse(lostDateTime);
-  const foundMs = Date.parse(foundDateTime);
+  const lostMs = lostDateTime instanceof Date ? lostDateTime.getTime() : Date.parse(String(lostDateTime));
+  const foundMs = foundDateTime instanceof Date ? foundDateTime.getTime() : Date.parse(String(foundDateTime));
 
   if (Number.isNaN(lostMs) || Number.isNaN(foundMs)) {
     return { valid: true, score: 50, hoursDiff: 0 };
@@ -127,8 +127,8 @@ export function computeTimeScore(lostDateTime, foundDateTime) {
 
 /**
  * Rule-based attribute similarity fallback (0-100) when Gemini is unavailable.
- * @param {object} lostItem
- * @param {object} foundItem
+ * @param {import('./types.js').ItemRecord} lostItem
+ * @param {import('./types.js').ItemRecord} foundItem
  * @returns {number}
  */
 export function computeFallbackAttributeScore(lostItem, foundItem) {
@@ -235,10 +235,10 @@ export function classifyMatchTier(score) {
  * proportionally across attributes, location, and time.
  *
  * @param {{
- *   lostItem: object,
- *   foundItem: object,
+ *   lostItem: import('./types.js').ItemRecord,
+ *   foundItem: import('./types.js').ItemRecord,
  *   attributeScore: number,
- *   imageScore: number | null,
+ *   imageScore?: number | null,
  *   hasBothImages?: boolean
  * }} params
  */

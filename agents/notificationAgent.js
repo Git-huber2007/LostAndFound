@@ -5,6 +5,7 @@ import { emitAgentStep } from '../services/eventBus.js';
 /**
  * Notification Agent: notifies owner, finder, and Campus Admin across lifecycle events
  * and logs simulated email/SMS deliveries.
+ * @param {{ item: import('../services/types.js').ItemRecord, matches: import('../services/types.js').MatchRecord[], storage: import('../services/types.js').StorageAdapter }} params
  */
 export async function notifyMatchesFound({ item, matches, storage }) {
   const start = Date.now();
@@ -67,7 +68,7 @@ export async function notifyMatchesFound({ item, matches, storage }) {
 
 /**
  * Dispatches notifications after claim verification verdict.
- * @param {{ claim: object, match: object, storage: object }} params
+ * @param {{ claim: import('../services/types.js').ClaimRecord, match: import('../services/types.js').MatchRecord, storage: import('../services/types.js').StorageAdapter, locale?: string }} params
  */
 export async function notifyVerificationOutcome({ claim, match, storage, locale = 'en' }) {
   const lostItem = await storage.getItemById(match.lostItemId);
@@ -107,7 +108,7 @@ export async function notifyVerificationOutcome({ claim, match, storage, locale 
 
 /**
  * Dispatches notifications when handover is scheduled or confirmed recovered.
- * @param {{ match: object, recovery: object, stage: 'SCHEDULED' | 'RECOVERED', storage: object }} params
+ * @param {{ match: import('../services/types.js').MatchRecord, recovery: import('../services/types.js').RecoveryRecord, stage: 'SCHEDULED' | 'RECOVERED', storage: import('../services/types.js').StorageAdapter }} params
  */
 export async function notifyRecoveryStage({ match, recovery, stage, storage }) {
   const lostItem = await storage.getItemById(match.lostItemId);

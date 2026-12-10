@@ -59,6 +59,7 @@ export async function createFirestoreStorage() {
     },
 
     async listUsers(filter = {}) {
+      /** @type {any} */
       let ref = firestore.collection('users');
       if (filter.role) ref = ref.where('role', '==', filter.role);
       const snap = await ref.get();
@@ -236,6 +237,7 @@ export async function createFirestoreStorage() {
     },
 
     async listAgentLogs(itemId) {
+      /** @type {any} */
       let ref = firestore.collection('agentLogs');
       if (itemId) ref = ref.where('itemId', '==', itemId);
       const snap = await ref.get();

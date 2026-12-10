@@ -7,7 +7,7 @@
  *   type: string,
  *   message: string,
  *   link?: string,
- *   storage: object
+ *   storage: import('./types.js').StorageAdapter
  * }} params
  */
 export async function dispatchNotification({ userId, type, message, link = '/', storage }) {
@@ -34,7 +34,7 @@ export async function dispatchNotification({ userId, type, message, link = '/', 
 
 /**
  * Sends a notification to all Campus Admin accounts.
- * @param {{ type: string, message: string, link?: string, storage: object }} params
+ * @param {{ type: string, message: string, link?: string, storage: import('./types.js').StorageAdapter }} params
  */
 export async function notifyCampusAdmins({ type, message, link = '#admin', storage }) {
   const admins = await storage.listUsers({ role: 'admin' });

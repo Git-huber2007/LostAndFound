@@ -7,7 +7,7 @@ import { emitAgentStep } from '../services/eventBus.js';
 
 /**
  * Strips server-only hiddenAnswers before returning a claim to any API caller.
- * @param {object} claim
+ * @param {import('../services/types.js').ClaimRecord | null} claim
  */
 export function sanitizeClaimForClient(claim) {
   if (!claim) return null;
@@ -22,7 +22,7 @@ export function sanitizeClaimForClient(claim) {
  * Verification Agent (Step 1): initiates a claim on a match and generates 3 ownership
  * verification questions from the finder's HIDDEN details.
  *
- * @param {{ match: object, claimantId: string, storage: object }} params
+ * @param {{ match: import('../services/types.js').MatchRecord, claimantId: string, storage: import('../services/types.js').StorageAdapter, locale?: string }} params
  */
 export async function initiateClaimVerification({ match, claimantId, storage, locale = 'en' }) {
   const start = Date.now();
@@ -90,11 +90,12 @@ export async function initiateClaimVerification({ match, claimantId, storage, lo
  * Verification Agent (Step 2): evaluates claimant answers semantically against hidden answers.
  * Enforces max 2 attempts and flags REJECTED claims for Campus Admin fraud review.
  *
- * @param {{ claim: object, answers: string[], storage: object }} params
+ * @param {{ claim: import('../services/types.js').ClaimRecord, answers: string[], storage: import('../services/types.js').StorageAdapter, locale?: string }} params
  */
 export async function evaluateClaimSubmission({ claim, answers, storage, locale = 'en' }) {
   const start = Date.now();
   if (claim.attempts >= config.maxClaimAttempts) {
+    /** @type {Error & { statusCode?: number }} */
     const err = new Error('Maximum verification attempts (2) reached for this claim.');
     err.statusCode = 409;
     throw err;

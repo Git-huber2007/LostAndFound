@@ -110,9 +110,10 @@ async function callGeminiStructured({ key, contents, schema, maxRetries = 2 }) {
       setCacheEntry(key, parsed);
       return parsed;
     } catch (err) {
+      const errMsg = err instanceof Error ? err.message : String(err);
       if (
         activeModel !== FALLBACK_GEMINI_MODEL &&
-        (String(err.message).includes('404') || String(err.message).includes('NOT_FOUND'))
+        (errMsg.includes('404') || errMsg.includes('NOT_FOUND'))
       ) {
         console.warn(`[gemini] Model ${activeModel} unavailable (404); switching to ${FALLBACK_GEMINI_MODEL}.`);
         activeModel = FALLBACK_GEMINI_MODEL;
@@ -120,7 +121,7 @@ async function callGeminiStructured({ key, contents, schema, maxRetries = 2 }) {
       }
       const isLast = attempt === maxRetries;
       if (isLast) {
-        console.warn(`[gemini] Fallback activated after ${attempt + 1} attempts:`, err.message);
+        console.warn(`[gemini] Fallback activated after ${attempt + 1} attempts:`, errMsg);
         return null;
       }
       await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)));
@@ -320,8 +321,8 @@ Category hint: "${categoryHint}"`;
 
 /**
  * Matching Agent helper: semantically compares two item fingerprints via Gemini.
- * @param {object} lostItem
- * @param {object} foundItem
+ * @param {import('./types.js').ItemRecord} lostItem
+ * @param {import('./types.js').ItemRecord} foundItem
  */
 export async function compareFingerprintsWithGemini(lostItem, foundItem) {
   const key = cacheKey('cmp_fp', `${lostItem.id}:${foundItem.id}`);
@@ -417,7 +418,7 @@ export async function compareImagesWithGemini({ lostImage, foundImage, pairKey }
 
 /**
  * Verification Agent helper: generates 3 ownership verification questions from HIDDEN details.
- * @param {object} foundItem
+ * @param {import('./types.js').ItemRecord} foundItem
  * @param {string} [locale]
  */
 export async function generateVerificationQuestionsWithGemini(foundItem, locale = 'en') {
@@ -471,7 +472,7 @@ Hidden details (finder-only): "${hiddenSource}"`;
 
 /**
  * Deterministic fallback question generator from finder's hidden details.
- * @param {object} foundItem
+ * @param {import('./types.js').ItemRecord} foundItem
  * @param {string} [locale]
  */
 export function fallbackGenerateQuestions(foundItem, locale = 'en') {
@@ -495,7 +496,7 @@ export function fallbackGenerateQuestions(foundItem, locale = 'en') {
 
 /**
  * Verification Agent helper: semantically evaluates claimant answers against hidden answers.
- * @param {{ questions: string[], hiddenAnswers: string[], claimantAnswers: string[], hiddenDetails?: string }} params
+ * @param {{ questions: string[], hiddenAnswers: string[], claimantAnswers: string[], hiddenDetails?: string, locale?: string }} params
  */
 export async function evaluateAnswersWithGemini({
   questions,
@@ -621,8 +622,8 @@ export function fallbackEvaluateAnswers({ hiddenAnswers, claimantAnswers, hidden
 
 /**
  * Recovery Agent helper: proposes a safe campus handover plan with 3 time slots.
- * @param {object} lostItem
- * @param {object} foundItem
+ * @param {import('./types.js').ItemRecord} lostItem
+ * @param {import('./types.js').ItemRecord} foundItem
  */
 export async function generateHandoverPlanWithGemini(lostItem, foundItem) {
   const schema = {
@@ -712,6 +713,7 @@ export function fallbackParseSmartSearch(query) {
   const attrs = fallbackExtractAttributes(lower, 'other');
   const category = attrs.category !== 'other' ? attrs.category : '';
 
+  /** @type {Array<[string, RegExp]>} */
   const locationHints = [
     ['Central Library', /library/i],
     ['Innovation Lab', /innovation|lab/i],

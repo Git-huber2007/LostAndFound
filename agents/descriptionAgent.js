@@ -3,12 +3,14 @@ import { emitAgentStep } from '../services/eventBus.js';
 
 /**
  * Merges Vision Agent output and Description Agent output into a single item fingerprint.
- * @param {object | null} visionFp
- * @param {object | null} descFp
- * @param {string} fallbackCategory
+ * @param {import('../services/types.js').ItemFingerprint | null} visionFp
+ * @param {import('../services/types.js').ItemFingerprint | null} descFp
+ * @param {string} [fallbackCategory]
  */
 export function mergeFingerprints(visionFp, descFp, fallbackCategory = 'other') {
+  /** @type {import('../services/types.js').ItemFingerprint} */
   const v = visionFp || {};
+  /** @type {import('../services/types.js').ItemFingerprint} */
   const d = descFp || {};
 
   const pick = (a, b, fallback = 'unknown') => {
@@ -42,9 +44,9 @@ export function mergeFingerprints(visionFp, descFp, fallbackCategory = 'other') 
  * and merges with Vision Agent output into one unified item fingerprint.
  *
  * @param {{
- *   item: object,
- *   visionOutput: object | null,
- *   storage: object
+ *   item: import('../services/types.js').ItemRecord,
+ *   visionOutput: import('../services/types.js').ItemFingerprint | null,
+ *   storage: import('../services/types.js').StorageAdapter
  * }} params
  */
 export async function runDescriptionAgent({ item, visionOutput, storage }) {
@@ -89,12 +91,13 @@ export async function runDescriptionAgent({ item, visionOutput, storage }) {
 
     return fingerprint;
   } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
     await emitAgentStep({
       itemId: item.id,
       agent: 'Description Agent',
       icon: '📝',
       status: 'failed',
-      summary: `Description parsing failed: ${err.message}`,
+      summary: `Description parsing failed: ${message}`,
       durationMs: Date.now() - start,
       storage,
     });

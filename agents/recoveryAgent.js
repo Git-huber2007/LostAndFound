@@ -31,7 +31,7 @@ function codesMatch(submitted, expected) {
  * Recovery Agent (Step 1): after VERIFIED, proposes a Security Desk handover plan
  * with 3 time slots, generates a 6-digit pickup code + QR code, and reveals contacts.
  *
- * @param {{ match: object, storage: object }} params
+ * @param {{ match: import('../services/types.js').MatchRecord, storage: import('../services/types.js').StorageAdapter }} params
  */
 export async function prepareRecoveryPlan({ match, storage }) {
   const start = Date.now();
@@ -98,17 +98,19 @@ export async function prepareRecoveryPlan({ match, storage }) {
 
 /**
  * Recovery Agent (Step 2): schedules the selected handover time slot.
- * @param {{ matchId: string, selectedSlot: string, storage: object }} params
+ * @param {{ matchId: string, selectedSlot: string, storage: import('../services/types.js').StorageAdapter }} params
  */
 export async function scheduleHandover({ matchId, selectedSlot, storage }) {
   const match = await storage.getMatchById(matchId);
   if (!match) {
+    /** @type {Error & { statusCode?: number }} */
     const err = new Error('Match not found');
     err.statusCode = 404;
     throw err;
   }
 
   if (![ITEM_STATUS.VERIFIED, ITEM_STATUS.HANDOVER_SCHEDULED, ITEM_STATUS.RECOVERED].includes(match.status)) {
+    /** @type {Error & { statusCode?: number }} */
     const err = new Error('Ownership must be VERIFIED before scheduling handover.');
     err.statusCode = 400;
     throw err;
@@ -148,11 +150,12 @@ export async function scheduleHandover({ matchId, selectedSlot, storage }) {
 
 /**
  * Recovery Agent (Step 3): verifies the 6-digit pickup code and marks the item RECOVERED.
- * @param {{ matchId: string, pickupCode: string, storage: object }} params
+ * @param {{ matchId: string, pickupCode: string, storage: import('../services/types.js').StorageAdapter }} params
  */
 export async function confirmHandover({ matchId, pickupCode, storage }) {
   const match = await storage.getMatchById(matchId);
   if (!match) {
+    /** @type {Error & { statusCode?: number }} */
     const err = new Error('Match not found');
     err.statusCode = 404;
     throw err;
@@ -160,6 +163,7 @@ export async function confirmHandover({ matchId, pickupCode, storage }) {
 
   const recovery = await storage.getRecoveryByMatchId(matchId);
   if (!recovery) {
+    /** @type {Error & { statusCode?: number }} */
     const err = new Error('No recovery plan found for this match');
     err.statusCode = 404;
     throw err;
@@ -167,6 +171,7 @@ export async function confirmHandover({ matchId, pickupCode, storage }) {
 
   const attempts = recovery.codeAttempts || 0;
   if (attempts >= config.maxPickupCodeAttempts) {
+    /** @type {Error & { statusCode?: number }} */
     const err = new Error(
       'This handover is locked after too many incorrect pickup codes. Please complete it in person at the Security Desk.'
     );
@@ -176,6 +181,7 @@ export async function confirmHandover({ matchId, pickupCode, storage }) {
 
   if (!codesMatch(pickupCode, recovery.pickupCode)) {
     await storage.saveRecovery({ ...recovery, codeAttempts: attempts + 1 });
+    /** @type {Error & { statusCode?: number }} */
     const err = new Error(
       `Invalid 6-digit pickup code. ${config.maxPickupCodeAttempts - attempts - 1} attempt(s) remaining.`
     );
@@ -213,10 +219,10 @@ export async function confirmHandover({ matchId, pickupCode, storage }) {
 
 /**
  * Reveals owner & finder contact details only after verification.
- * @param {object} recovery
- * @param {object} lostItem
- * @param {object} foundItem
- * @param {object} storage
+ * @param {import('../services/types.js').RecoveryRecord} recovery
+ * @param {import('../services/types.js').ItemRecord | null} lostItem
+ * @param {import('../services/types.js').ItemRecord | null} foundItem
+ * @param {import('../services/types.js').StorageAdapter} storage
  */
 async function attachContacts(recovery, lostItem, foundItem, storage) {
   const owner = lostItem ? await storage.getUserById(lostItem.reporterId) : null;

@@ -73,7 +73,7 @@ export function broadcastSSE(itemId, eventName, payload) {
  *   summary: string,
  *   details?: object | null,
  *   durationMs?: number,
- *   storage: object
+ *   storage: import('./types.js').StorageAdapter
  * }} params
  */
 export async function emitAgentStep({

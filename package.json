@@ -10,9 +10,10 @@
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
-    "test": "c8 --all --include=\"agents/**\" --include=\"services/**\" --include=\"server/**\" --check-coverage --lines 79 --branches 72 --functions 82 node --test tests/*.test.js",
+    "test": "c8 --all --include=\"agents/**\" --include=\"services/**\" --include=\"server/**\" --exclude=\"services/types.js\" --check-coverage --lines 79 --branches 72 --functions 82 node --test tests/*.test.js",
     "test:a11y": "node --test tests/axe.e2e.test.js",
     "test:perf": "node scripts/perfAudit.mjs --enforce",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint server agents services public/js tests",
     "format": "prettier --write ."
   },
@@ -32,11 +33,13 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@types/node": "^26.6.11",
     "axe-core": "^4.14.1",
     "c8": "^12.0.0",
     "eslint": "^9.19.0",
     "lighthouse": "^13.8.0",
     "playwright": "^1.65.2",
-    "prettier": "^3.4.2"
+    "prettier": "^3.4.2",
+    "typescript": "^7.0.2"
   }
 }

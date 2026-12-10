@@ -6,10 +6,10 @@ import { emitAgentStep } from '../services/eventBus.js';
  * and produces structured visual attributes plus accessible alt text.
  *
  * @param {{
- *   item: object,
+ *   item: import('../services/types.js').ItemRecord,
  *   imageBuffer?: Buffer | null,
  *   mimeType?: string | null,
- *   storage: object
+ *   storage: import('../services/types.js').StorageAdapter
  * }} params
  */
 export async function runVisionAgent({ item, imageBuffer = null, mimeType = null, storage }) {
@@ -58,12 +58,13 @@ export async function runVisionAgent({ item, imageBuffer = null, mimeType = null
 
     return result;
   } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
     await emitAgentStep({
       itemId: item.id,
       agent: 'Vision Agent',
       icon: '👁️',
       status: 'failed',
-      summary: `Vision analysis encountered an error: ${err.message}`,
+      summary: `Vision analysis encountered an error: ${message}`,
       durationMs: Date.now() - start,
       storage,
     });
