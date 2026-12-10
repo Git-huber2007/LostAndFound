@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="Umbrella illustration">
+  <rect width="240" height="160" rx="16" fill="#EFEBE1"/>
+  <path d="M56 84 A64 56 0 0 1 184 84 Z" fill="#2E2A24"/>
+  <line x1="120" y1="24" x2="120" y2="126" stroke="#5C564E" stroke-width="5" stroke-linecap="round"/>
+  <path d="M120 126 Q120 142 134 142 Q144 142 144 132" fill="none" stroke="#6E4512" stroke-width="5" stroke-linecap="round"/>
+</svg>

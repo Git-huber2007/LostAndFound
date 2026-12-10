@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FindIt Detective — campus lost and found desk</title>
+    <meta
+      name="description"
+      content="The NIAT SVYASA lost and found desk. Report an item, let the agents match it against open reports, prove ownership with details only the owner knows, and collect it at the security gate."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="mi-bg-stage" aria-hidden="true">
+      <div class="mi-bg-blobs">
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <canvas id="mi-bg-canvas"></canvas>
+      <div class="mi-grain"></div>
+    </div>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header id="app-header" class="site-header" role="banner"></header>
+
+    <main id="main-content" class="container main-content" tabindex="-1"></main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="container footer-inner">
+        <span>FindIt Detective · NIAT SVYASA security desk</span>
+        <span id="footer-status">Case records held on campus</span>
+      </div>
+    </footer>
+
+    <div
+      id="auth-modal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="auth-modal-title"
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h2 id="auth-modal-title">Sign in</h2>
+            <p class="field-hint" style="margin-top: 4px">
+              Your campus identity decides which cases you can open
+            </p>
+          </div>
+          <button
+            type="button"
+            class="icon-btn"
+            id="close-auth-modal"
+            aria-label="Close sign in dialog"
+          ></button>
+        </div>
+
+        <div class="personas" id="persona-list" role="group" aria-label="Demo campus personas">
+          <button type="button" class="persona" data-persona="owner">
+            <span>Aarav Mehta</span>
+            <span class="persona-role">owner</span>
+          </button>
+          <button type="button" class="persona" data-persona="finder">
+            <span>Rohan Nair</span>
+            <span class="persona-role">finder</span>
+          </button>
+          <button type="button" class="persona" data-persona="admin">
+            <span>Priya Kulkarni</span>
+            <span class="persona-role">security desk</span>
+          </button>
+        </div>
+
+        <div class="divider">or use your campus email</div>
+
+        <form id="auth-form" class="stack-4" novalidate>
+          <div class="field">
+            <label for="auth-name">Full name</label>
+            <input
+              id="auth-name"
+              name="name"
+              type="text"
+              required
+              minlength="2"
+              autocomplete="name"
+              placeholder="Aarav Mehta"
+            />
+          </div>
+          <div class="field">
+            <label for="auth-email">Campus email</label>
+            <input
+              id="auth-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="name@niat-svyasa.edu.in"
+            />
+          </div>
+          <div class="field">
+            <label for="auth-role">I am reporting as</label>
+            <select id="auth-role" name="role" required>
+              <option value="owner">Someone who lost an item</option>
+              <option value="finder">Someone who found an item</option>
+              <option value="admin">Campus security desk</option>
+            </select>
+            <span class="field-hint">
+              Security desk access is limited to registered desk addresses
+            </span>
+          </div>
+          <button type="submit" class="btn btn-primary w-full">Sign in</button>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="route-announcer"
+      class="sr-only"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <div
+      id="toast-region"
+      class="toast-region"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

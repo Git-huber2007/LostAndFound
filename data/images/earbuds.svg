@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="Wireless earbuds case illustration">
+  <rect width="240" height="160" rx="16" fill="#EFEBE1"/>
+  <rect x="68" y="34" width="104" height="92" rx="28" fill="#221F1B" stroke="#45403A" stroke-width="3"/>
+  <line x1="68" y1="68" x2="172" y2="68" stroke="#5C564E" stroke-width="2.5"/>
+  <circle cx="120" cy="80" r="4" fill="#3E8A64"/>
+  <polygon points="146,44 139,55 145,55 141,64 152,52 146,52" fill="#B4341F"/>
+</svg>

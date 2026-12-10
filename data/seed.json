@@ -1,0 +1,998 @@
+{
+  "users": [
+    {
+      "id": "usr_owner_1",
+      "name": "Aarav Mehta",
+      "email": "aarav.mehta@niat-svyasa.edu.in",
+      "role": "owner",
+      "createdAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "usr_owner_2",
+      "name": "Ananya Sharma",
+      "email": "ananya.sharma@niat-svyasa.edu.in",
+      "role": "owner",
+      "createdAt": "2026-12-01T08:05:00.000Z"
+    },
+    {
+      "id": "usr_finder_1",
+      "name": "Rohan Nair",
+      "email": "rohan.nair@niat-svyasa.edu.in",
+      "role": "finder",
+      "createdAt": "2026-12-01T08:10:00.000Z"
+    },
+    {
+      "id": "usr_admin_1",
+      "name": "Priya Kulkarni",
+      "email": "security@niat-svyasa.edu.in",
+      "role": "admin",
+      "createdAt": "2026-12-01T08:15:00.000Z"
+    }
+  ],
+  "items": [
+    {
+      "id": "itm_lost_01",
+      "type": "LOST",
+      "title": "OnePlus Nord CE 4 Smartphone (Dark Chrome)",
+      "description": "Lost my OnePlus Nord CE 4 in a transparent TPU case near the second-floor seminar room in Academic Block A.",
+      "category": "phones",
+      "location": "Academic Block A",
+      "dateTime": "2026-12-09T09:30:00.000Z",
+      "imageUrl": "/data/photos/phones.jpg",
+      "imageAlt": "Dark grey OnePlus smartphone photograph",
+      "fingerprint": {
+        "category": "phones",
+        "subcategory": "smartphone",
+        "primaryColor": "dark grey",
+        "secondaryColors": [
+          "silver",
+          "clear"
+        ],
+        "brand": "OnePlus",
+        "material": "glass and plastic",
+        "distinctiveMarks": [
+          "transparent TPU case",
+          "hairline scratch bottom corner"
+        ],
+        "condition": "good",
+        "visibleText": "OnePlus",
+        "keywords": [
+          "oneplus",
+          "nord",
+          "ce4",
+          "phone",
+          "smartphone",
+          "dark chrome",
+          "clear case"
+        ],
+        "confidence": 0.92
+      },
+      "hiddenDetails": "",
+      "status": "POTENTIAL_MATCH",
+      "reporterId": "usr_owner_1",
+      "createdAt": "2026-12-09T09:45:00.000Z"
+    },
+    {
+      "id": "itm_lost_02",
+      "type": "LOST",
+      "title": "WildHorn Brown Leather Bi-Fold Wallet",
+      "description": "Left my brown leather wallet on a table near the dosa counter at Canteen & Food Court during lunch break.",
+      "category": "wallets",
+      "location": "Canteen & Food Court",
+      "dateTime": "2026-12-09T11:00:00.000Z",
+      "imageUrl": "/data/photos/wallets.jpg",
+      "imageAlt": "Brown leather bi-fold wallet photograph",
+      "fingerprint": {
+        "category": "wallets",
+        "subcategory": "bi-fold wallet",
+        "primaryColor": "brown",
+        "secondaryColors": [
+          "tan"
+        ],
+        "brand": "WildHorn",
+        "material": "leather",
+        "distinctiveMarks": [
+          "stitched border",
+          "slightly worn corners"
+        ],
+        "condition": "used",
+        "visibleText": "WildHorn",
+        "keywords": [
+          "wallet",
+          "brown",
+          "leather",
+          "wildhorn",
+          "bifold",
+          "canteen"
+        ],
+        "confidence": 0.91
+      },
+      "hiddenDetails": "",
+      "status": "POTENTIAL_MATCH",
+      "reporterId": "usr_owner_1",
+      "createdAt": "2026-12-09T11:20:00.000Z"
+    },
+    {
+      "id": "itm_lost_03",
+      "type": "LOST",
+      "title": "NIAT SVYASA Student ID Card (Ananya Sharma)",
+      "description": "Dropped my campus student ID card with an indigo NIAT lanyard near the Central Library reading desks.",
+      "category": "id_cards",
+      "location": "Central Library",
+      "dateTime": "2026-12-09T08:00:00.000Z",
+      "imageUrl": "/data/photos/id_cards.jpg",
+      "imageAlt": "Student ID card on indigo lanyard photograph",
+      "fingerprint": {
+        "category": "id_cards",
+        "subcategory": "student id card",
+        "primaryColor": "white",
+        "secondaryColors": [
+          "indigo",
+          "blue"
+        ],
+        "brand": "NIAT SVYASA",
+        "material": "PVC plastic",
+        "distinctiveMarks": [
+          "indigo lanyard",
+          "clear plastic holder"
+        ],
+        "condition": "good",
+        "visibleText": "NIAT SVYASA Ananya Sharma",
+        "keywords": [
+          "id card",
+          "student",
+          "niat",
+          "svyasa",
+          "lanyard",
+          "ananya",
+          "library"
+        ],
+        "confidence": 0.95
+      },
+      "hiddenDetails": "",
+      "status": "POTENTIAL_MATCH",
+      "reporterId": "usr_owner_2",
+      "createdAt": "2026-12-09T08:15:00.000Z"
+    },
+    {
+      "id": "itm_lost_04",
+      "type": "LOST",
+      "title": "Milton Thermosteel 1L Blue Water Bottle",
+      "description": "Forgot my metallic blue Milton insulated steel water bottle after morning session at Yoga Hall.",
+      "category": "water_bottles",
+      "location": "Yoga Hall",
+      "dateTime": "2026-12-08T10:00:00.000Z",
+      "imageUrl": "/data/photos/water_bottles.jpg",
+      "imageAlt": "Blue Milton insulated steel water bottle photograph",
+      "fingerprint": {
+        "category": "water_bottles",
+        "subcategory": "insulated flask",
+        "primaryColor": "blue",
+        "secondaryColors": [
+          "silver",
+          "black"
+        ],
+        "brand": "Milton",
+        "material": "stainless steel",
+        "distinctiveMarks": [
+          "black strap",
+          "hackathon sticker"
+        ],
+        "condition": "good",
+        "visibleText": "MILTON Thermosteel",
+        "keywords": [
+          "bottle",
+          "milton",
+          "thermosteel",
+          "blue",
+          "steel",
+          "water",
+          "1l"
+        ],
+        "confidence": 0.93
+      },
+      "hiddenDetails": "",
+      "status": "POTENTIAL_MATCH",
+      "reporterId": "usr_owner_2",
+      "createdAt": "2026-12-08T10:20:00.000Z"
+    },
+    {
+      "id": "itm_lost_05",
+      "type": "LOST",
+      "title": "Apple 67W USB-C MacBook Charger",
+      "description": "Left my white MacBook Air USB-C power adapter plugged into workstation 12 in the Innovation Lab.",
+      "category": "laptop_chargers",
+      "location": "Innovation Lab",
+      "dateTime": "2026-12-08T13:00:00.000Z",
+      "imageUrl": "/data/photos/laptop_chargers.jpg",
+      "imageAlt": "White Apple USB-C laptop power adapter photograph",
+      "fingerprint": {
+        "category": "laptop_chargers",
+        "subcategory": "usb-c power adapter",
+        "primaryColor": "white",
+        "secondaryColors": [
+          "green"
+        ],
+        "brand": "Apple",
+        "material": "polycarbonate plastic",
+        "distinctiveMarks": [
+          "green tape on cable end"
+        ],
+        "condition": "good",
+        "visibleText": "67W USB-C",
+        "keywords": [
+          "apple",
+          "macbook",
+          "charger",
+          "usbc",
+          "67w",
+          "white",
+          "adapter"
+        ],
+        "confidence": 0.94
+      },
+      "hiddenDetails": "",
+      "status": "RECOVERED",
+      "reporterId": "usr_owner_1",
+      "createdAt": "2026-12-08T13:15:00.000Z"
+    },
+    {
+      "id": "itm_lost_06",
+      "type": "LOST",
+      "title": "Silver Hostel Room Keychain (Block B)",
+      "description": "Lost a silver metal key ring with two keys and a blue silicone tag near Boys Hostel ground floor stairs.",
+      "category": "keys",
+      "location": "Boys Hostel",
+      "dateTime": "2026-12-08T16:00:00.000Z",
+      "imageUrl": "/data/photos/keys.jpg",
+      "imageAlt": "Silver hostel room keys on ring photograph",
+      "fingerprint": {
+        "category": "keys",
+        "subcategory": "room keys",
+        "primaryColor": "silver",
+        "secondaryColors": [
+          "blue"
+        ],
+        "brand": "Godrej",
+        "material": "metal",
+        "distinctiveMarks": [
+          "blue silicone tag"
+        ],
+        "condition": "good",
+        "visibleText": "B-214",
+        "keywords": [
+          "keys",
+          "hostel",
+          "silver",
+          "keychain",
+          "blue tag",
+          "godrej"
+        ],
+        "confidence": 0.88
+      },
+      "hiddenDetails": "",
+      "status": "NO_MATCH_YET",
+      "reporterId": "usr_owner_1",
+      "createdAt": "2026-12-08T16:30:00.000Z"
+    },
+    {
+      "id": "itm_lost_07",
+      "type": "LOST",
+      "title": "Wildcraft Navy Blue Laptop Backpack",
+      "description": "Misplaced my navy blue Wildcraft 3-compartment laptop backpack near the back row of Main Auditorium.",
+      "category": "bags",
+      "location": "Main Auditorium",
+      "dateTime": "2026-12-07T14:00:00.000Z",
+      "imageUrl": "/data/photos/bags.jpg",
+      "imageAlt": "Navy blue Wildcraft laptop backpack photograph",
+      "fingerprint": {
+        "category": "bags",
+        "subcategory": "backpack",
+        "primaryColor": "navy blue",
+        "secondaryColors": [
+          "orange",
+          "black"
+        ],
+        "brand": "Wildcraft",
+        "material": "nylon",
+        "distinctiveMarks": [
+          "orange zipper pulls",
+          "side mesh bottle pocket"
+        ],
+        "condition": "good",
+        "visibleText": "Wildcraft",
+        "keywords": [
+          "backpack",
+          "bag",
+          "wildcraft",
+          "navy",
+          "blue",
+          "laptop"
+        ],
+        "confidence": 0.9
+      },
+      "hiddenDetails": "",
+      "status": "NO_MATCH_YET",
+      "reporterId": "usr_owner_2",
+      "createdAt": "2026-12-07T14:30:00.000Z"
+    },
+    {
+      "id": "itm_lost_08",
+      "type": "LOST",
+      "title": "Introduction to Algorithms (CLRS 4th Ed)",
+      "description": "Left my hardcover CLRS algorithms textbook with yellow highlighter tabs on the 3rd floor shelf in Central Library.",
+      "category": "books",
+      "location": "Central Library",
+      "dateTime": "2026-12-08T12:00:00.000Z",
+      "imageUrl": "/data/photos/books.jpg",
+      "imageAlt": "Hardcover algorithms textbook photograph",
+      "fingerprint": {
+        "category": "books",
+        "subcategory": "textbook",
+        "primaryColor": "white",
+        "secondaryColors": [
+          "black",
+          "red"
+        ],
+        "brand": "MIT Press",
+        "material": "paper",
+        "distinctiveMarks": [
+          "yellow sticky tabs",
+          "creased spine"
+        ],
+        "condition": "used",
+        "visibleText": "Introduction to Algorithms",
+        "keywords": [
+          "book",
+          "textbook",
+          "algorithms",
+          "clrs",
+          "mit press",
+          "library"
+        ],
+        "confidence": 0.89
+      },
+      "hiddenDetails": "",
+      "status": "NO_MATCH_YET",
+      "reporterId": "usr_owner_1",
+      "createdAt": "2026-12-08T12:15:00.000Z"
+    },
+    {
+      "id": "itm_lost_09",
+      "type": "LOST",
+      "title": "Black Folding Windproof Umbrella",
+      "description": "Left my automatic black folding umbrella with wooden handle on the bench near Security Desk (Main Gate).",
+      "category": "umbrellas",
+      "location": "Security Desk (Main Gate)",
+      "dateTime": "2026-12-07T18:00:00.000Z",
+      "imageUrl": "/data/photos/umbrellas.jpg",
+      "imageAlt": "Black folding umbrella photograph",
+      "fingerprint": {
+        "category": "umbrellas",
+        "subcategory": "folding umbrella",
+        "primaryColor": "black",
+        "secondaryColors": [
+          "brown"
+        ],
+        "brand": "Sun",
+        "material": "polyester and wood",
+        "distinctiveMarks": [
+          "wooden curved handle"
+        ],
+        "condition": "good",
+        "visibleText": "",
+        "keywords": [
+          "umbrella",
+          "black",
+          "folding",
+          "wooden handle",
+          "main gate"
+        ],
+        "confidence": 0.86
+      },
+      "hiddenDetails": "",
+      "status": "NO_MATCH_YET",
+      "reporterId": "usr_owner_2",
+      "createdAt": "2026-12-07T18:20:00.000Z"
+    },
+    {
+      "id": "itm_lost_10",
+      "type": "LOST",
+      "title": "boAt Airdopes 141 White Charging Case",
+      "description": "Dropped my white boAt Airdopes 141 earbuds charging case near the basketball court bleachers at Sports Complex.",
+      "category": "earbuds",
+      "location": "Sports Complex",
+      "dateTime": "2026-12-09T07:30:00.000Z",
+      "imageUrl": "/data/photos/earbuds-white.jpg",
+      "imageAlt": "White earbuds charging case photograph",
+      "fingerprint": {
+        "category": "earbuds",
+        "subcategory": "wireless earbuds case",
+        "primaryColor": "white",
+        "secondaryColors": [
+          "grey"
+        ],
+        "brand": "boAt",
+        "material": "matte plastic",
+        "distinctiveMarks": [
+          "small scratch on lid"
+        ],
+        "condition": "used",
+        "visibleText": "boAt",
+        "keywords": [
+          "earbuds",
+          "boat",
+          "airdopes",
+          "white",
+          "case",
+          "sports"
+        ],
+        "confidence": 0.91
+      },
+      "hiddenDetails": "",
+      "status": "NO_MATCH_YET",
+      "reporterId": "usr_owner_1",
+      "createdAt": "2026-12-09T07:45:00.000Z"
+    },
+    {
+      "id": "itm_found_01",
+      "type": "FOUND",
+      "title": "Dark Grey OnePlus Smartphone in Clear Case",
+      "description": "Found a dark grey OnePlus Nord phone inside a transparent TPU case on a desk in Innovation Lab.",
+      "category": "phones",
+      "location": "Innovation Lab",
+      "dateTime": "2026-12-09T11:15:00.000Z",
+      "imageUrl": "/data/photos/phones.jpg",
+      "imageAlt": "Found dark grey OnePlus smartphone photograph",
+      "fingerprint": {
+        "category": "phones",
+        "subcategory": "smartphone",
+        "primaryColor": "dark grey",
+        "secondaryColors": [
+          "clear",
+          "silver"
+        ],
+        "brand": "OnePlus",
+        "material": "glass and plastic",
+        "distinctiveMarks": [
+          "transparent TPU case",
+          "hairline crack bottom-left"
+        ],
+        "condition": "good",
+        "visibleText": "OnePlus",
+        "keywords": [
+          "oneplus",
+          "nord",
+          "phone",
+          "smartphone",
+          "dark grey",
+          "clear case"
+        ],
+        "confidence": 0.94
+      },
+      "hiddenDetails": "Lock screen wallpaper shows a golden retriever puppy; small hairline crack on bottom-left bezel; Airtel and Jio dual SIM icons visible.",
+      "status": "POTENTIAL_MATCH",
+      "reporterId": "usr_finder_1",
+      "createdAt": "2026-12-09T11:20:00.000Z"
+    },
+    {
+      "id": "itm_found_02",
+      "type": "FOUND",
+      "title": "Brown Leather WildHorn Wallet",
+      "description": "Picked up a brown leather bi-fold WildHorn wallet left on a dining table at Canteen & Food Court.",
+      "category": "wallets",
+      "location": "Canteen & Food Court",
+      "dateTime": "2026-12-09T12:10:00.000Z",
+      "imageUrl": "/data/photos/wallets.jpg",
+      "imageAlt": "Found brown leather wallet photograph",
+      "fingerprint": {
+        "category": "wallets",
+        "subcategory": "bi-fold wallet",
+        "primaryColor": "brown",
+        "secondaryColors": [
+          "tan"
+        ],
+        "brand": "WildHorn",
+        "material": "leather",
+        "distinctiveMarks": [
+          "stitched border",
+          "worn corners"
+        ],
+        "condition": "used",
+        "visibleText": "WildHorn",
+        "keywords": [
+          "wallet",
+          "brown",
+          "leather",
+          "wildhorn",
+          "bifold",
+          "canteen"
+        ],
+        "confidence": 0.93
+      },
+      "hiddenDetails": "Inside contains a Namma Metro smart card, Rs 250 in cash, and a folded library receipt with initials AM.",
+      "status": "POTENTIAL_MATCH",
+      "reporterId": "usr_finder_1",
+      "createdAt": "2026-12-09T12:15:00.000Z"
+    },
+    {
+      "id": "itm_found_03",
+      "type": "FOUND",
+      "title": "NIAT SVYASA ID Card with Indigo Lanyard",
+      "description": "Found a NIAT SVYASA student ID card in a clear holder with indigo lanyard near Central Library staircase.",
+      "category": "id_cards",
+      "location": "Central Library",
+      "dateTime": "2026-12-09T10:45:00.000Z",
+      "imageUrl": "/data/photos/id_cards.jpg",
+      "imageAlt": "Found NIAT SVYASA student ID card photograph",
+      "fingerprint": {
+        "category": "id_cards",
+        "subcategory": "student id card",
+        "primaryColor": "white",
+        "secondaryColors": [
+          "indigo"
+        ],
+        "brand": "NIAT SVYASA",
+        "material": "PVC plastic",
+        "distinctiveMarks": [
+          "indigo lanyard",
+          "clear plastic holder"
+        ],
+        "condition": "good",
+        "visibleText": "NIAT SVYASA Ananya Sharma",
+        "keywords": [
+          "id card",
+          "student",
+          "niat",
+          "svyasa",
+          "lanyard",
+          "ananya",
+          "library"
+        ],
+        "confidence": 0.96
+      },
+      "hiddenDetails": "Roll number NS2024CS042, blood group O+, and a tiny yellow smiley sticker on the back of the plastic card holder.",
+      "status": "POTENTIAL_MATCH",
+      "reporterId": "usr_finder_1",
+      "createdAt": "2026-12-09T10:50:00.000Z"
+    },
+    {
+      "id": "itm_found_04",
+      "type": "FOUND",
+      "title": "Blue Milton Thermosteel Bottle (1L)",
+      "description": "Found a blue stainless steel Milton insulated bottle with a black carry strap on a bench at Sports Complex.",
+      "category": "water_bottles",
+      "location": "Sports Complex",
+      "dateTime": "2026-12-08T12:20:00.000Z",
+      "imageUrl": "/data/photos/water_bottles.jpg",
+      "imageAlt": "Found blue Milton steel water bottle photograph",
+      "fingerprint": {
+        "category": "water_bottles",
+        "subcategory": "insulated flask",
+        "primaryColor": "blue",
+        "secondaryColors": [
+          "silver",
+          "black"
+        ],
+        "brand": "Milton",
+        "material": "stainless steel",
+        "distinctiveMarks": [
+          "black strap",
+          "small dent near base",
+          "sticker on side"
+        ],
+        "condition": "good",
+        "visibleText": "MILTON Thermosteel",
+        "keywords": [
+          "bottle",
+          "milton",
+          "thermosteel",
+          "blue",
+          "steel",
+          "water",
+          "1l"
+        ],
+        "confidence": 0.94
+      },
+      "hiddenDetails": "Has a 'SVYASA Hackathon 2026' sticker on the side, a small dent near the bottom rim, and a black paracord wrist strap.",
+      "status": "POTENTIAL_MATCH",
+      "reporterId": "usr_finder_1",
+      "createdAt": "2026-12-08T12:25:00.000Z"
+    },
+    {
+      "id": "itm_found_05",
+      "type": "FOUND",
+      "title": "White Apple 67W USB-C Laptop Charger",
+      "description": "Found an Apple USB-C power adapter left plugged in at Innovation Lab workstation 12.",
+      "category": "laptop_chargers",
+      "location": "Innovation Lab",
+      "dateTime": "2026-12-08T16:30:00.000Z",
+      "imageUrl": "/data/photos/laptop_chargers.jpg",
+      "imageAlt": "Found Apple USB-C charger photograph",
+      "fingerprint": {
+        "category": "laptop_chargers",
+        "subcategory": "usb-c power adapter",
+        "primaryColor": "white",
+        "secondaryColors": [
+          "green"
+        ],
+        "brand": "Apple",
+        "material": "polycarbonate plastic",
+        "distinctiveMarks": [
+          "green electrical tape near plug"
+        ],
+        "condition": "good",
+        "visibleText": "67W USB-C",
+        "keywords": [
+          "apple",
+          "macbook",
+          "charger",
+          "usbc",
+          "67w",
+          "white",
+          "adapter"
+        ],
+        "confidence": 0.95
+      },
+      "hiddenDetails": "Green electrical tape wrapped near the Type-C plug and initials 'AM' written in black marker near the prongs.",
+      "status": "RECOVERED",
+      "reporterId": "usr_finder_1",
+      "createdAt": "2026-12-08T16:35:00.000Z"
+    },
+    {
+      "id": "itm_found_06",
+      "type": "FOUND",
+      "title": "Black JBL Earbuds Case with Red Sticker",
+      "description": "Found a matte black JBL wireless earbuds charging case with a small red sticker on a study table near Central Library entrance.",
+      "category": "earbuds",
+      "location": "Central Library",
+      "dateTime": "2026-12-09T16:00:00.000Z",
+      "imageUrl": "/data/photos/demo-found.png",
+      "imageAlt": "Photo of a matte black JBL earbuds charging case with a round red sticker on the lid",
+      "fingerprint": {
+        "category": "earbuds",
+        "subcategory": "wireless earbuds case",
+        "primaryColor": "black",
+        "secondaryColors": [
+          "red"
+        ],
+        "brand": "JBL",
+        "material": "matte plastic",
+        "distinctiveMarks": [
+          "round red sticker on lid",
+          "scuff near USB-C port"
+        ],
+        "condition": "good",
+        "visibleText": "JBL",
+        "keywords": [
+          "jbl",
+          "earbuds",
+          "case",
+          "black",
+          "red sticker",
+          "wireless",
+          "library"
+        ],
+        "confidence": 0.96
+      },
+      "hiddenDetails": "Round red sticker on the top lid, slight scuff mark beside the USB-C charging port, and the right earbud has a white replacement silicone tip.",
+      "status": "NO_MATCH_YET",
+      "reporterId": "usr_finder_1",
+      "createdAt": "2026-12-09T16:10:00.000Z"
+    },
+    {
+      "id": "itm_found_07",
+      "type": "FOUND",
+      "title": "Brass Padlock Key with Wooden Elephant Keyring",
+      "description": "Found two keys attached to a carved wooden elephant keyring near the Girls Hostel reception counter.",
+      "category": "keys",
+      "location": "Girls Hostel",
+      "dateTime": "2026-12-08T09:30:00.000Z",
+      "imageUrl": "/data/photos/keys.jpg",
+      "imageAlt": "Brass key with wooden elephant keyring photograph",
+      "fingerprint": {
+        "category": "keys",
+        "subcategory": "padlock keys",
+        "primaryColor": "gold",
+        "secondaryColors": [
+          "brown"
+        ],
+        "brand": "Godrej",
+        "material": "brass and wood",
+        "distinctiveMarks": [
+          "wooden elephant keyring"
+        ],
+        "condition": "good",
+        "visibleText": "47",
+        "keywords": [
+          "keys",
+          "brass",
+          "elephant",
+          "keyring",
+          "girls hostel"
+        ],
+        "confidence": 0.89
+      },
+      "hiddenDetails": "Includes one Godrej brass padlock key and a small silver locker key engraved with number 47.",
+      "status": "NO_MATCH_YET",
+      "reporterId": "usr_finder_1",
+      "createdAt": "2026-12-08T09:40:00.000Z"
+    },
+    {
+      "id": "itm_found_08",
+      "type": "FOUND",
+      "title": "Grey Decathlon Gym Sling Bag",
+      "description": "Found a compact grey Decathlon Domyos gym sling bag left by the badminton court at Sports Complex.",
+      "category": "bags",
+      "location": "Sports Complex",
+      "dateTime": "2026-12-08T17:45:00.000Z",
+      "imageUrl": "/data/photos/bags.jpg",
+      "imageAlt": "Grey Decathlon gym sling bag photograph",
+      "fingerprint": {
+        "category": "bags",
+        "subcategory": "sling bag",
+        "primaryColor": "grey",
+        "secondaryColors": [
+          "neon green"
+        ],
+        "brand": "Decathlon",
+        "material": "polyester",
+        "distinctiveMarks": [
+          "neon green logo"
+        ],
+        "condition": "good",
+        "visibleText": "DOMYOS",
+        "keywords": [
+          "bag",
+          "sling",
+          "decathlon",
+          "grey",
+          "gym",
+          "sports"
+        ],
+        "confidence": 0.88
+      },
+      "hiddenDetails": "Contains a Yonex badminton grip roll, spare white ankle socks, and a green silicone wristband.",
+      "status": "NO_MATCH_YET",
+      "reporterId": "usr_finder_1",
+      "createdAt": "2026-12-08T17:50:00.000Z"
+    },
+    {
+      "id": "itm_found_09",
+      "type": "FOUND",
+      "title": "Spiral Notebook — Operating Systems Notes",
+      "description": "Found a spiral-bound Classmate Pulse notebook full of OS lecture notes in Room 204 of Academic Block B.",
+      "category": "books",
+      "location": "Academic Block B",
+      "dateTime": "2026-12-09T14:00:00.000Z",
+      "imageUrl": "/data/photos/books.jpg",
+      "imageAlt": "Spiral notebook with lecture notes photograph",
+      "fingerprint": {
+        "category": "books",
+        "subcategory": "spiral notebook",
+        "primaryColor": "blue",
+        "secondaryColors": [
+          "pink"
+        ],
+        "brand": "Classmate",
+        "material": "paper",
+        "distinctiveMarks": [
+          "pink sticky notes",
+          "spiral binding"
+        ],
+        "condition": "used",
+        "visibleText": "Operating Systems",
+        "keywords": [
+          "notebook",
+          "spiral",
+          "classmate",
+          "operating systems",
+          "notes"
+        ],
+        "confidence": 0.87
+      },
+      "hiddenDetails": "Pink sticky notes marking Chapter 4 Deadlocks, and the name 'Siddharth' written inside the back cover.",
+      "status": "NO_MATCH_YET",
+      "reporterId": "usr_finder_1",
+      "createdAt": "2026-12-09T14:10:00.000Z"
+    },
+    {
+      "id": "itm_found_10",
+      "type": "FOUND",
+      "title": "Navy Polka-Dot Compact Umbrella",
+      "description": "Found a navy blue compact umbrella with white polka dots left at the Admin Block umbrella stand.",
+      "category": "umbrellas",
+      "location": "Admin Block",
+      "dateTime": "2026-12-09T13:15:00.000Z",
+      "imageUrl": "/data/photos/umbrellas.jpg",
+      "imageAlt": "Navy polka-dot compact umbrella photograph",
+      "fingerprint": {
+        "category": "umbrellas",
+        "subcategory": "compact umbrella",
+        "primaryColor": "navy blue",
+        "secondaryColors": [
+          "white"
+        ],
+        "brand": "Popy",
+        "material": "nylon",
+        "distinctiveMarks": [
+          "white polka dots",
+          "safety pin on strap"
+        ],
+        "condition": "good",
+        "visibleText": "Popy",
+        "keywords": [
+          "umbrella",
+          "navy",
+          "polka dot",
+          "popy",
+          "compact",
+          "admin block"
+        ],
+        "confidence": 0.88
+      },
+      "hiddenDetails": "Popy brand tag stitched inside the canopy and a small silver safety pin holding the slightly loose velcro strap.",
+      "status": "NO_MATCH_YET",
+      "reporterId": "usr_finder_1",
+      "createdAt": "2026-12-09T13:20:00.000Z"
+    }
+  ],
+  "matches": [
+    {
+      "id": "mtc_seed_01",
+      "lostItemId": "itm_lost_01",
+      "foundItemId": "itm_found_01",
+      "score": 89,
+      "tier": "Possible Match",
+      "breakdown": {
+        "attributes": 94,
+        "image": 88,
+        "location": 70,
+        "time": 100
+      },
+      "reasoning": "Both items are dark grey OnePlus Nord smartphones in transparent TPU cases, found in an adjacent zone (Innovation Lab) less than two hours after being lost in Academic Block A.",
+      "status": "POTENTIAL_MATCH",
+      "createdAt": "2026-12-09T11:21:00.000Z"
+    },
+    {
+      "id": "mtc_seed_02",
+      "lostItemId": "itm_lost_02",
+      "foundItemId": "itm_found_02",
+      "score": 95,
+      "tier": "Strong Match",
+      "breakdown": {
+        "attributes": 96,
+        "image": 90,
+        "location": 100,
+        "time": 100
+      },
+      "reasoning": "Exact brand (WildHorn), color (brown leather bi-fold), and location match at Canteen & Food Court within 70 minutes.",
+      "status": "POTENTIAL_MATCH",
+      "createdAt": "2026-12-09T12:16:00.000Z"
+    },
+    {
+      "id": "mtc_seed_03",
+      "lostItemId": "itm_lost_03",
+      "foundItemId": "itm_found_03",
+      "score": 97,
+      "tier": "Strong Match",
+      "breakdown": {
+        "attributes": 98,
+        "image": 92,
+        "location": 100,
+        "time": 100
+      },
+      "reasoning": "Identical NIAT SVYASA student ID card for Ananya Sharma with an indigo lanyard reported and found at Central Library within three hours.",
+      "status": "POTENTIAL_MATCH",
+      "createdAt": "2026-12-09T10:51:00.000Z"
+    },
+    {
+      "id": "mtc_seed_04",
+      "lostItemId": "itm_lost_04",
+      "foundItemId": "itm_found_04",
+      "score": 88,
+      "tier": "Possible Match",
+      "breakdown": {
+        "attributes": 92,
+        "image": 88,
+        "location": 70,
+        "time": 100
+      },
+      "reasoning": "Both describe a 1L blue Milton Thermosteel bottle with a black strap, found at Sports Complex (adjacent to Yoga Hall) just over two hours later.",
+      "status": "POTENTIAL_MATCH",
+      "createdAt": "2026-12-08T12:26:00.000Z"
+    },
+    {
+      "id": "mtc_seed_05",
+      "lostItemId": "itm_lost_05",
+      "foundItemId": "itm_found_05",
+      "score": 96,
+      "tier": "Strong Match",
+      "breakdown": {
+        "attributes": 96,
+        "image": 92,
+        "location": 100,
+        "time": 100
+      },
+      "reasoning": "Exact match for Apple 67W USB-C charger with green tape at Innovation Lab; verified and safely recovered at Security Desk.",
+      "status": "RECOVERED",
+      "createdAt": "2026-12-08T16:36:00.000Z"
+    }
+  ],
+  "claims": [
+    {
+      "id": "clm_seed_flagged",
+      "matchId": "mtc_seed_02",
+      "claimantId": "usr_owner_2",
+      "questions": [
+        "Which transit or smart card is inside the wallet?",
+        "Approximately how much cash is inside?",
+        "What initials are written on the folded receipt inside?"
+      ],
+      "hiddenAnswers": [
+        "Namma Metro smart card",
+        "Rs 250",
+        "AM"
+      ],
+      "answers": [
+        "BMTC bus pass",
+        "Rs 1500",
+        "AS"
+      ],
+      "verdict": "REJECTED",
+      "score": 12,
+      "attempts": 2,
+      "reasoning": "None of the claimant's answers matched the hidden contents of the wallet after 2 attempts. Flagged for Campus Security review.",
+      "flagged": true,
+      "createdAt": "2026-12-09T13:00:00.000Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "ntf_seed_01",
+      "userId": "usr_owner_1",
+      "type": "MATCH_FOUND",
+      "message": "Strong Match (95%) found for your WildHorn Brown Leather Bi-Fold Wallet at Canteen & Food Court!",
+      "link": "#match/mtc_seed_02",
+      "read": false,
+      "createdAt": "2026-12-09T12:16:00.000Z"
+    },
+    {
+      "id": "ntf_seed_02",
+      "userId": "usr_owner_2",
+      "type": "MATCH_FOUND",
+      "message": "Strong Match (97%) found for your NIAT SVYASA Student ID Card at Central Library!",
+      "link": "#match/mtc_seed_03",
+      "read": false,
+      "createdAt": "2026-12-09T10:51:00.000Z"
+    },
+    {
+      "id": "ntf_seed_03",
+      "userId": "usr_admin_1",
+      "type": "FRAUD_ALERT",
+      "message": "Claim clm_seed_flagged was REJECTED after 2 failed verification attempts and flagged for review.",
+      "link": "#admin",
+      "read": false,
+      "createdAt": "2026-12-09T13:01:00.000Z"
+    }
+  ],
+  "recoveries": [
+    {
+      "matchId": "mtc_seed_05",
+      "location": "Security Desk (Main Gate)",
+      "proposedSlots": [
+        "Today 4:00 PM - 4:30 PM",
+        "Tomorrow 10:00 AM - 10:30 AM",
+        "Tomorrow 2:00 PM - 2:30 PM"
+      ],
+      "selectedSlot": "Today 4:00 PM - 4:30 PM",
+      "pickupCode": "482910",
+      "qrDataUrl": null,
+      "instructions": "Collect from NIAT SVYASA Security Desk (Main Gate) with your campus ID.",
+      "status": "RECOVERED",
+      "confirmedAt": "2026-12-08T18:10:00.000Z",
+      "createdAt": "2026-12-08T17:00:00.000Z"
+    }
+  ],
+  "agentLogs": []
+}

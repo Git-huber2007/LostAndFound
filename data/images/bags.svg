@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="Backpack illustration">
+  <rect width="240" height="160" rx="16" fill="#EFEBE1"/>
+  <path d="M98 38 Q120 14 142 38" fill="none" stroke="#2B313B" stroke-width="6"/>
+  <rect x="74" y="38" width="92" height="100" rx="20" fill="#333B48"/>
+  <rect x="88" y="86" width="64" height="38" rx="10" fill="#4B5566"/>
+  <line x1="94" y1="96" x2="146" y2="96" stroke="#C08A2E" stroke-width="4" stroke-linecap="round"/>
+</svg>

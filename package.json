@@ -1,0 +1,42 @@
+{
+  "name": "findit-detective",
+  "version": "1.0.0",
+  "description": "AI-powered Lost & Found platform with multi-agent matching, ownership verification, and safe campus recovery.",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "c8 --all --include=\"agents/**\" --include=\"services/**\" --include=\"server/**\" --check-coverage --lines 79 --branches 72 --functions 82 node --test tests/*.test.js",
+    "test:a11y": "node --test tests/axe.e2e.test.js",
+    "test:perf": "node scripts/perfAudit.mjs --enforce",
+    "lint": "eslint server agents services public/js tests",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "compression": "^1.8.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "firebase-admin": "^13.1.0",
+    "helmet": "^8.0.0",
+    "multer": "^1.4.5-lts.1",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.33.5",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "axe-core": "^4.14.1",
+    "c8": "^12.0.0",
+    "eslint": "^9.19.0",
+    "lighthouse": "^13.8.0",
+    "playwright": "^1.65.2",
+    "prettier": "^3.4.2"
+  }
+}

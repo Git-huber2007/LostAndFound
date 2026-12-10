@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="Laptop charger illustration">
+  <rect width="240" height="160" rx="16" fill="#F5F2EB"/>
+  <rect x="74" y="36" width="76" height="76" rx="12" fill="#FFFDF8" stroke="#9A9289" stroke-width="3"/>
+  <path d="M150 74 H176 Q192 74 192 94 V120" fill="none" stroke="#5C564E" stroke-width="5" stroke-linecap="round"/>
+  <rect x="184" y="114" width="16" height="10" rx="2" fill="#2F6B4F"/>
+  <circle cx="112" cy="74" r="10" fill="#DED8CC"/>
+</svg>
