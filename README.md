@@ -1,6 +1,14 @@
 # FindIt Detective
 
+🔗 Live Demo: https://findit-detective-opal.vercel.app  
+📦 Repository: https://github.com/Git-huber2007/LostAndFound
+
 **Lost something? Our AI detectives are on it.**
+
+### Try it in 60 seconds
+1. Open the live link: https://findit-detective-opal.vercel.app
+2. Click **"Walk through a case"** to watch all 6 AI agents run live through matching, hidden-detail ownership verification, and Security Desk QR handover.
+3. Click **"Watch a theft attempt"** to see fraud detection block a false claim copied from public details (including a prompt-injection attempt) and alert Campus Security.
 
 ## The Problem & Campus
 
@@ -156,3 +164,9 @@ gcloud run deploy findit-detective \
   --set-env-vars "NODE_ENV=production,CORS_ORIGIN=https://<YOUR_DOMAIN>,ADMIN_EMAILS=security@niat-svyasa.edu.in" \
   --set-secrets "SESSION_SECRET=session-secret:latest,GEMINI_API_KEY=gemini-api-key:latest"
 ```
+
+## Known limitations & future work
+
+- **Dependency updates (`sharp`, `uuid`, `zod`)**: Transitive/major-version advisories flagged by `npm audit` are tracked for a dedicated post-submission upgrade pass with full regression testing.
+- **Real SMS/email delivery**: Notifications are currently persisted in-app plus a pluggable simulated email/SMS delivery log; wiring real SMTP/Twilio providers is next.
+- **Campus SSO**: Demo sign-in uses email + role selection (with server-side `ADMIN_EMAILS` enforcement); production campus rollout will integrate NIAT SVYASA SAML/OIDC SSO or Firebase Auth.
