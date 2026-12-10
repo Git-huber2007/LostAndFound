@@ -12,6 +12,16 @@
 2. Click **"Walk through a case"** to watch all 6 AI agents run live through matching, hidden-detail ownership verification, and Security Desk QR handover.
 3. Click **"Watch a theft attempt"** to see fraud detection block a false claim copied from public details (including a prompt-injection attempt) and alert Campus Security.
 
+## Screenshots
+
+| Landing Desk & Live Stats | Interactive NIAT SVYASA Campus Map & Board |
+| :---: | :---: |
+| ![FindIt Detective Landing Desk](docs/screenshots/landing.jpg) | ![Interactive Campus Map & Open Cases](docs/screenshots/browse-map.jpg) |
+
+| Side-by-Side Match Breakdown | Campus Security Admin Dashboard |
+| :---: | :---: |
+| ![Match Confidence & Factor Breakdown](docs/screenshots/match-detail.jpg) | ![Admin KPIs, Hotspots & Flagged Claims](docs/screenshots/admin-dashboard.jpg) |
+
 ## The Problem & Campus
 
 On the **NIAT SVYASA campus**, lost items are reported across scattered WhatsApp groups, hostel chats, and physical notice boards. Finders and owners rarely connect, public posts leak identifying details that invite false claims, and most recovered items sit unclaimed at the Security Desk.
