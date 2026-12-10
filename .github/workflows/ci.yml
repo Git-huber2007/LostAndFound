@@ -16,7 +16,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Install Google Chrome (tests launch channel: chrome, not bundled chromium)
+      - name: "Install Google Chrome for Playwright"
         run: npx playwright install --with-deps chrome
       - name: Lint (ESLint)
         run: npm run lint
