@@ -1984,18 +1984,17 @@ textarea {
     campus marquee ticker, scroll reveals, stamp-slam verdict celebration)
    ========================================================================== */
 
-/* Word-by-word masked headline rise */
+/* Word-by-word masked headline rise (finishes within 0.8s total) */
 .mi-word-mask {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-bottom: 0.06em;
 }
 
 .mi-word {
   display: inline-block;
-  animation: mi-word-up calc(720ms / var(--speed)) var(--ease-expo) calc(var(--wi, 0) * 42ms / var(--speed)) both;
+  animation: mi-word-up calc(420ms / var(--speed)) var(--ease-expo) calc(var(--wi, 0) * 28ms / var(--speed)) both;
 }
 
 @keyframes mi-word-up {
@@ -2313,6 +2312,8 @@ h1 {
 .nav-link {
   border-radius: 999px !important;
   padding: 7px 14px !important;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-link.active {
@@ -2335,6 +2336,25 @@ h1 {
     border-radius: 22px;
     top: 8px;
     margin-top: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 4px;
+  }
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-link {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 6px 10px !important;
+    font-size: 0.8125rem;
   }
 }
 
@@ -2407,11 +2427,14 @@ h1 {
   padding-top: 28px;
 }
 
-.board h1 {
-  font-size: clamp(2.2rem, 4.4vw, 3.45rem) !important;
-  line-height: 1.06 !important;
+.board h1,
+#desk-title {
+  font-size: clamp(2rem, 4.4vw, 3.45rem) !important;
+  line-height: 1.16 !important;
   letter-spacing: -0.035em !important;
   font-weight: 800 !important;
+  margin-bottom: 16px;
+  overflow: visible;
 }
 
 .eyebrow {
@@ -2950,6 +2973,11 @@ h1 {
   .btn-accent::after,
   .mi-tilt::after {
     display: none;
+  }
+  .mi-word {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
   .mi-marquee-track {
     animation: none;
