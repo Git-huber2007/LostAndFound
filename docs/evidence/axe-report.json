@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-10",
+  "standard": "WCAG 2.0/2.1/2.2 Level A & AA (axe-core via @axe-core/playwright)",
+  "routes": 9,
+  "themes": {
+    "dark": {
+      "violationNodes": 0
+    },
+    "light": {
+      "violationNodes": 0
+    }
+  }
+}

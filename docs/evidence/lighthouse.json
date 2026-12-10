@@ -1,0 +1,122 @@
+{
+  "generatedAt": "2026-12-10",
+  "routes": [
+    {
+      "route": "landing",
+      "hash": "#home",
+      "perf": 100,
+      "fcpMs": 665,
+      "lcpMs": 665,
+      "cls": 0.038,
+      "tbtMs": 0,
+      "totalKB": 379.3,
+      "cssKB": 16,
+      "imgKB": 48.4,
+      "jsKB": 236
+    },
+    {
+      "route": "browse",
+      "hash": "#browse",
+      "perf": 100,
+      "fcpMs": 400,
+      "lcpMs": 521,
+      "cls": 0.038,
+      "tbtMs": 0,
+      "totalKB": 251.1,
+      "cssKB": 1,
+      "imgKB": 225.1,
+      "jsKB": 20.3
+    },
+    {
+      "route": "report",
+      "hash": "#report/lost",
+      "perf": 100,
+      "fcpMs": 399,
+      "lcpMs": 421,
+      "cls": 0,
+      "tbtMs": 0,
+      "totalKB": 18,
+      "cssKB": 1,
+      "imgKB": 0,
+      "jsKB": 14.2
+    },
+    {
+      "route": "match detail",
+      "hash": "#match/mtc_seed_01",
+      "perf": 100,
+      "fcpMs": 399,
+      "lcpMs": 417,
+      "cls": 0,
+      "tbtMs": 0,
+      "totalKB": 17.2,
+      "cssKB": 1,
+      "imgKB": 0,
+      "jsKB": 12.4
+    },
+    {
+      "route": "verify claim",
+      "hash": "#verify/mtc_seed_01",
+      "perf": 100,
+      "fcpMs": 399,
+      "lcpMs": 416,
+      "cls": 0,
+      "tbtMs": 0,
+      "totalKB": 16.8,
+      "cssKB": 1,
+      "imgKB": 0,
+      "jsKB": 12
+    },
+    {
+      "route": "recovery",
+      "hash": "#recovery/mtc_seed_05",
+      "perf": 100,
+      "fcpMs": 399,
+      "lcpMs": 399,
+      "cls": 0,
+      "tbtMs": 0,
+      "totalKB": 21.7,
+      "cssKB": 1,
+      "imgKB": 0,
+      "jsKB": 16.9
+    },
+    {
+      "route": "my cases",
+      "hash": "#my-cases",
+      "perf": 100,
+      "fcpMs": 398,
+      "lcpMs": 418,
+      "cls": 0,
+      "tbtMs": 0,
+      "totalKB": 18.4,
+      "cssKB": 1,
+      "imgKB": 0,
+      "jsKB": 14.6
+    },
+    {
+      "route": "notifications",
+      "hash": "#notifications",
+      "perf": 100,
+      "fcpMs": 399,
+      "lcpMs": 426,
+      "cls": 0,
+      "tbtMs": 0,
+      "totalKB": 12.6,
+      "cssKB": 1,
+      "imgKB": 0,
+      "jsKB": 8.8
+    },
+    {
+      "route": "admin",
+      "hash": "#admin",
+      "perf": 100,
+      "fcpMs": 398,
+      "lcpMs": 419,
+      "cls": 0,
+      "tbtMs": 0,
+      "totalKB": 20.5,
+      "cssKB": 1,
+      "imgKB": 0,
+      "jsKB": 15.6
+    }
+  ]
+}

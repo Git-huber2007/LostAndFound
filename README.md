@@ -1,5 +1,7 @@
 # FindIt Detective
 
+[![CI](https://github.com/Git-huber2007/LostAndFound/actions/workflows/ci.yml/badge.svg)](https://github.com/Git-huber2007/LostAndFound/actions/workflows/ci.yml)
+
 🔗 Live Demo: https://findit-detective-opal.vercel.app  
 📦 Repository: https://github.com/Git-huber2007/LostAndFound
 
@@ -44,7 +46,7 @@ Open **http://localhost:3000** and follow these four clicks (~60 seconds):
 
 ```bash
 npm run lint       # ESLint across server, agents, services, frontend, and tests
-npm test           # 76 tests: scoring, agents, adversarial security, perf budgets, axe WCAG 2.2 AA + c8 coverage gates
+npm test           # 85 tests: scoring, agents, adversarial security, perf budgets, axe WCAG 2.2 AA + c8 coverage gates
 npm run test:perf  # Lighthouse performance & Core Web Vitals budget check across all 9 routes
 node scripts/evalMatching.mjs  # Run the 31-pair matching evaluation harness
 ```
@@ -126,7 +128,7 @@ It measures **precision**, **recall**, **F1**, **accuracy**, and confusion count
 ## Quality, Security, Accessibility & Performance Gates
 
 Every push and pull request runs [.github/workflows/ci.yml](.github/workflows/ci.yml):
-- **Test & Coverage (`npm test`)**: 76 automated tests enforced by `c8` (`>= 79%` lines, `>= 72%` branches, `>= 82%` functions; `agents/` at **98.9% lines / 87.2% branches**, `services/scoring.js` at **100% lines / 96.9% branches**).
+- **Test & Coverage (`npm test`)**: 85 automated tests enforced by `c8` (`>= 83%` lines, `>= 75%` branches, `>= 88%` functions; overall **83.97% lines / 75.66% branches**; `agents/` at **98.9% lines / 87.2% branches**, `services/scoring.js` at **100% lines / 96.9% branches**).
 - **Security ([SECURITY.md](SECURITY.md))**: Adversarial proofs for oversized uploads (`413`), renamed PE/ELF executables (`400`), rate limiting (`429` under 200 reqs), non-owner claim blocking (`403`/`404`), XSS & prototype-pollution stripping, and forged JWTs (`401`).
 - **Accessibility (WCAG 2.2 AA)**: Live-parsed CSS contrast tests for dark & light themes plus `@axe-core/playwright` across all 9 routes (**0 violations** in both themes) and focus-trap verification on all 3 `aria-modal` dialogs.
 - **Performance (`npm run test:perf`)**: Lighthouse budgets across all 9 routes (**99–100** Performance score, CLS `<= 0.072`, gzip-compressed CSS `15.7 KB`, display-sized campus photos `324 KB` total).
@@ -165,8 +167,28 @@ gcloud run deploy findit-detective \
   --set-secrets "SESSION_SECRET=session-secret:latest,GEMINI_API_KEY=gemini-api-key:latest"
 ```
 
+## Evidence
+
+Every number above is regenerated from a real run by `npm run evidence` and committed, so nothing here has to be taken on trust. Last generated **2026-12-10**.
+
+| Artifact | What it records |
+|---|---|
+| [`docs/evidence/summary.json`](docs/evidence/summary.json) | One-page roll-up of every figure below |
+| [`docs/evidence/coverage-summary.json`](docs/evidence/coverage-summary.json) | c8 coverage, overall and per file |
+| [`docs/evidence/axe-report.json`](docs/evidence/axe-report.json) | axe-core WCAG 2.2 AA violation nodes, 9 routes x 2 themes |
+| [`docs/evidence/lighthouse.json`](docs/evidence/lighthouse.json) | Lighthouse score, Core Web Vitals and transfer size per route |
+| [`docs/evidence/eval-results.json`](docs/evidence/eval-results.json) | Matching precision/recall/F1 and the confusion matrix |
+
+- **85 tests**, all passing; **83.97% lines / 75.66% branches / 88.67% functions** covered
+- **0 axe violation nodes** across all 9 routes in both themes
+- **Lighthouse 100** on every route, worst CLS **0.038**
+- **Matching F1 91.4%** (precision 84.2%, recall 100%) over 31 labelled pairs
+- `npm audit --omit=dev`: **0 vulnerabilities**
+
+`tests/evidence.claims.test.js` fails the build if the README quotes a number this folder does not support.
+
 ## Known limitations & future work
 
-- **Dependency updates (`sharp`, `uuid`, `zod`)**: Transitive/major-version advisories flagged by `npm audit` are tracked for a dedicated post-submission upgrade pass with full regression testing.
+- **Dependency advisories**: Resolved. `npm audit --omit=dev` reports **0 vulnerabilities** after upgrading `sharp` 0.33 → 0.35.6 (libvips/libheif/librsvg CVEs in the code that parses uploaded images), `zod` 3 → 4.6.7 (GHSA-mrhx-c7xc-m3w5, in the request-validation path), `multer` 1.x (EOL) → 2.5.0 and `firebase-admin` 13 → 14.6.0.
 - **Real SMS/email delivery**: Notifications are currently persisted in-app plus a pluggable simulated email/SMS delivery log; wiring real SMTP/Twilio providers is next.
 - **Campus SSO**: Demo sign-in uses email + role selection (with server-side `ADMIN_EMAILS` enforcement); production campus rollout will integrate NIAT SVYASA SAML/OIDC SSO or Firebase Auth.

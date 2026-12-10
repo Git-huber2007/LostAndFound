@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-10",
+  "labelledPairs": 31,
+  "thresholdPct": 80,
+  "precisionPct": 84.2,
+  "recallPct": 100,
+  "f1Pct": 91.4,
+  "accuracyPct": 90.3,
+  "confusion": {
+    "truePositives": 16,
+    "falsePositives": 3,
+    "trueNegatives": 12,
+    "falseNegatives": 0
+  }
+}

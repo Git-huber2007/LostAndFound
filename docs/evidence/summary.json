@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-12-10",
+  "tests": {
+    "total": 85,
+    "passed": 85,
+    "failed": 0
+  },
+  "coverage": {
+    "lines": 83.97,
+    "branches": 75.66,
+    "functions": 88.67,
+    "statements": 83.97
+  },
+  "axe": {
+    "routes": 9,
+    "themes": 2,
+    "violationNodes": 0
+  },
+  "lighthouse": {
+    "routes": 9,
+    "minPerformance": 100,
+    "maxCls": 0.038
+  },
+  "matching": {
+    "labelledPairs": 31,
+    "thresholdPct": 80,
+    "precisionPct": 84.2,
+    "recallPct": 100,
+    "f1Pct": 91.4,
+    "accuracyPct": 90.3,
+    "confusion": {
+      "truePositives": 16,
+      "falsePositives": 3,
+      "trueNegatives": 12,
+      "falseNegatives": 0
+    }
+  }
+}
