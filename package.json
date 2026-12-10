@@ -10,12 +10,13 @@
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
-    "test": "c8 --all --include=\"agents/**\" --include=\"services/**\" --include=\"server/**\" --exclude=\"services/types.js\" --check-coverage --lines 79 --branches 72 --functions 82 node --test tests/*.test.js",
+    "test": "c8 --all --include=\"agents/**\" --include=\"services/**\" --include=\"server/**\" --exclude=\"services/types.js\" --reporter=text --reporter=json-summary --check-coverage --lines 83 --branches 75 --functions 88 node --test tests/*.test.js",
     "test:a11y": "node --test tests/axe.e2e.test.js",
     "test:perf": "node scripts/perfAudit.mjs --enforce",
     "typecheck": "tsc --noEmit",
     "lint": "eslint server agents services public/js tests",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "evidence": "node scripts/generateEvidence.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",
