@@ -1,13 +1,13 @@
 {
   "generatedAt": "2026-12-10",
   "tests": {
-    "total": 85,
-    "passed": 85,
+    "total": 87,
+    "passed": 87,
     "failed": 0
   },
   "coverage": {
     "lines": 83.97,
-    "branches": 75.66,
+    "branches": 75.73,
     "functions": 88.67,
     "statements": 83.97
   },
@@ -18,8 +18,8 @@
   },
   "lighthouse": {
     "routes": 9,
-    "minPerformance": 100,
-    "maxCls": 0.038
+    "minPerformance": 99,
+    "maxCls": 0.072
   },
   "matching": {
     "labelledPairs": 31,

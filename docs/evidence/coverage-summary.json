@@ -2,7 +2,7 @@
   "generatedAt": "2026-12-10",
   "total": {
     "lines": 83.97,
-    "branches": 75.66,
+    "branches": 75.73,
     "functions": 88.67,
     "statements": 83.97
   },
@@ -33,13 +33,13 @@
     },
     "agents/recoveryAgent.js": {
       "lines": 100,
-      "branches": 80.64,
+      "branches": 81.81,
       "functions": 100,
       "statements": 100
     },
     "agents/verificationAgent.js": {
       "lines": 100,
-      "branches": 87.8,
+      "branches": 88.09,
       "functions": 100,
       "statements": 100
     },
