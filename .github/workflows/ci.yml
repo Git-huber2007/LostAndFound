@@ -1,0 +1,28 @@
+name: CI — Lint, Typecheck, Tests, Coverage & Accessibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium for the axe and Lighthouse runs
+        run: npx playwright install --with-deps chromium
+      - name: Lint (ESLint)
+        run: npm run lint
+      - name: Typecheck JSDoc (tsc --checkJs --noEmit)
+        run: npm run typecheck
+      # tests/axe.e2e.test.js matches the tests/*.test.js glob, so the axe pass
+      # already runs here; a separate test:a11y step paid for the same 3 tests twice.
+      - name: Full Test Suite, c8 Coverage & Axe WCAG 2.2 AA
+        run: npm test
