@@ -8,5 +8,6 @@ coverage
 .git
 .gitignore
 tests
+!tests/fixtures
 *.log
 .DS_Store

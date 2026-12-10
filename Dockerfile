@@ -12,6 +12,8 @@ COPY agents ./agents
 COPY services ./services
 COPY data ./data
 COPY public ./public
+COPY scripts ./scripts
+COPY tests/fixtures ./tests/fixtures
 
 # Create uploads directory and run as non-root user
 RUN mkdir -p /app/uploads && chown -R node:node /app

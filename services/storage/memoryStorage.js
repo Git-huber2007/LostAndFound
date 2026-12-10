@@ -53,7 +53,11 @@ export function createMemoryStorage(options = {}) {
     backend: 'memory',
 
     async init({ seed = true } = {}) {
-      await fs.mkdir(uploadsDir, { recursive: true });
+      try {
+        await fs.mkdir(uploadsDir, { recursive: true });
+      } catch {
+        // Serverless filesystems (e.g. Vercel /var/task) are read-only; saveImage falls back to data URI
+      }
       if (seed && db.items.size === 0) {
         await this.seedFromFile(seedPath);
       }
@@ -437,13 +441,19 @@ export function createMemoryStorage(options = {}) {
       return list.map((m) => ({ ...m }));
     },
 
-    // --- Local Image Storage ---
+    // --- Local Image Storage (with serverless data-URI fallback) ---
     async saveImage(buffer, extension = 'jpg') {
-      await fs.mkdir(uploadsDir, { recursive: true });
-      const filename = `${generateId('img')}.${extension}`;
-      const dest = path.join(uploadsDir, filename);
-      await fs.writeFile(dest, buffer);
-      return `/uploads/${filename}`;
+      try {
+        await fs.mkdir(uploadsDir, { recursive: true });
+        const filename = `${generateId('img')}.${extension}`;
+        const dest = path.join(uploadsDir, filename);
+        await fs.writeFile(dest, buffer);
+        return `/uploads/${filename}`;
+      } catch {
+        const mimeMap = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+        const mime = mimeMap[String(extension).toLowerCase()] || 'image/jpeg';
+        return `data:${mime};base64,${buffer.toString('base64')}`;
+      }
     },
   };
 }
